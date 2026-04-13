@@ -7,14 +7,67 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'SOS BENGUELA - Help Us Bring Children Home',
-  description: 'A secure platform dedicated to reunifying missing children with their families. Report missing or found children, and help us reunite families.',
-  keywords: 'missing children, found children, reunification, family, safety',
-  generator: 'devtest.co.ao',
+  title: {
+    default: 'SOS Benguela — Ajuda a Trazer Crianças para Casa',
+    template: '%s | SOS Benguela',
+  },
+  description:
+    'Plataforma segura dedicada à reunificação de crianças desaparecidas com as suas famílias em Benguela, Angola. Reporte crianças desaparecidas ou encontradas e ajude-nos a reunir famílias.',
+  keywords: [
+    'crianças desaparecidas',
+    'crianças encontradas',
+    'reunificação familiar',
+    'Benguela',
+    'Angola',
+    'segurança infantil',
+    'denúncia de desaparecimento',
+    'SOS Benguela',
+  ],
+  authors: [{ name: 'devtest.co.ao', url: 'https://devtest.co.ao' }],
+  creator: 'devtest.co.ao',
+  publisher: 'SOS Benguela',
+  generator: 'Next.js',
+  metadataBase: new URL('https://sosbenguela.co.ao'),
+  alternates: {
+    canonical: '/',
+    languages: {
+      'pt-AO': '/',
+      'pt-PT': '/',
+    },
+  },
   openGraph: {
-    title: 'SOS BENGUELA',
-    description: 'Help reunify missing children with their families',
+    title: 'SOS Benguela — Ajuda a Trazer Crianças para Casa',
+    description:
+      'Plataforma segura dedicada à reunificação de crianças desaparecidas com as suas famílias em Benguela, Angola.',
+    url: 'https://sosbenguela.co.ao',
+    siteName: 'SOS Benguela',
+    locale: 'pt_AO',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'SOS Benguela — Reunificação de Crianças Desaparecidas',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SOS Benguela — Ajuda a Trazer Crianças para Casa',
+    description:
+      'Reporte crianças desaparecidas ou encontradas e ajude-nos a reunir famílias em Benguela, Angola.',
+    images: ['/og-image.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   icons: {
     icon: [
@@ -33,6 +86,7 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
+  category: 'segurança infantil',
 }
 
 export const viewport: Viewport = {
@@ -49,7 +103,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background">
+    <html lang="pt-AO" className="bg-background">
       <body className="font-sans antialiased bg-background text-foreground">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
